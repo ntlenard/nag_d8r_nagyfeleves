@@ -24,6 +24,7 @@ setup(
     entry_points={
         'console_scripts': [
             'blind_spot_node = lateral_blind_spot.blind_spot_node:main',
+            'mock_lidar_node = lateral_blind_spot.mock_lidar_node:main',
         ],
     },
 )
