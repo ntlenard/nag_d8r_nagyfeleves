@@ -1,59 +1,36 @@
-# `ros2_py_template` package
-ROS 2 python package.  [![Static Badge](https://img.shields.io/badge/ROS_2-Humble-34aec5)](https://docs.ros.org/en/humble/)
-## Packages and build
+# Dinamikus oldaltávolság- és holttérfigyelő ROS 2 csomag (`lateral_blind_spot`)
 
-It is assumed that the workspace is `~/ros2_ws/`.
+Ez a projekt a Széchenyi István Egyetem (SZE) féléves feladatához készült ROS 2 (`Humble`) csomag, amely 2D LiDAR (`sensor_msgs/msg/LaserScan`) adatok alapján figyeli a jármű vagy mobil robot bal és jobb oldali holtterét, zajszűrt minimális oldaltávolságot számol, figyelmeztető jelzéseket küld, valamint RViz2 vizualizációs markereket publikál.
 
-### Clone the packages
-``` r
-cd ~/ros2_ws/src
-```
-``` r
-git clone https://github.com/sze-info/ros2_py_template
-```
+---
 
-### Build ROS 2 packages
-``` r
-cd ~/ros2_ws
-```
-``` r
-colcon build --packages-select ros2_py_template --symlink-install
-```
+## Rendszerarchitektúra és működés
 
-<details>
-<summary> Don't forget to source before ROS commands.</summary>
+A csomag két fő ROS 2 csomópontot és egy indító (`launch`) fájlt tartalmaz:
 
-``` bash
-source ~/ros2_ws/install/setup.bash
-```
-</details>
+1. **`blind_spot_node`**:
+- Feliratkozik a `/scan` (`sensor_msgs/msg/LaserScan`) topicra.
+- Szűri a bal oldali (`45° .. 135°`) és jobb oldali (`-135° .. -45°`) szögablakba eső érvényes lézersugarakat.
+- A kiugró mérési hibák csökkentésére a $k$ legközelebbi érvényes sugár átlagát (`filter_k_nearest`) számolja.
+- Három biztonsági szintre sorolja mindkét oldalt: **`SAFE`**, **`WARNING`** (`<= 1.0 m`), **`CRITICAL`** (`<= 0.5 m`).
+- Publikálja a távolságokat, riasztási flageket, összefoglaló státuszt és az RViz2 `MarkerArray` zónákat.
+2. **`mock_lidar_node`**:
+- Tesztelési és demonstrációs célú 2D LiDAR szimulátor, amely ciklikusan változó oldalsó akadálytávolságokat publikál a `/scan` topicra.
 
-``` r
-ros2 launch ros2_py_template launch_example1.launch.py
-```
+### ROS 2 Topicok
 
-# Delete this part if you are using it as a template
+| Topic neve | Üzenettípus | Irány | Leírás |
+| :--- | :--- | :--- | :--- |
+| `/scan` | `sensor_msgs/msg/LaserScan` | Bemenet | 2D LiDAR távolságmérések |
+| `/blind_spot/left_min_distance` | `std_msgs/msg/Float32` | Kimenet | Bal oldali szűrt minimális távolság [m] |
+| `/blind_spot/right_min_distance` | `std_msgs/msg/Float32` | Kimenet | Jobb oldali szűrt minimális távolság [m] |
+| `/blind_spot/left_warning` | `std_msgs/msg/Bool` | Kimenet | Bal oldali riasztás (`WARNING` vagy `CRITICAL`) |
+| `/blind_spot/right_warning` | `std_msgs/msg/Bool` | Kimenet | Jobb oldali riasztás (`WARNING` vagy `CRITICAL`) |
+| `/blind_spot/status_text` | `std_msgs/msg/String` | Kimenet | Szöveges állapot-összefoglaló |
+| `/blind_spot/markers` | `visualization_msgs/msg/MarkerArray` | Kimenet | RViz2 3D zónajelzők |
 
-ROS 2 pacage template, to get started, use template by clicking on the Green button labeled [`Use this template`](https://github.com/sze-info/ros2_py_template/generate) / [`Create new repository`](https://github.com/sze-info/ros2_py_template/generate). 
+---
 
-<p align="center"><img src="img/use_this_template01.png" width="60%" /></p>
+## Telepítés és futtatás
 
-
-Let's assume 
-- your Github username is `mycoolusername`
-- your ROS 2 repo shold be `cool_ros2_package`
-
-Replace everything in the cloned repo:
-
-- `ros2_py_template` >> `cool_ros2_package` (the folder was already renamed after `Use this template`)
-- `sze-info` >> `mycoolusername`
-- find all `todo` strings and fill the blanks
-
-The easiest way is VS code:
-
-<p align="center"><img src="img/replace01.png" width="90%" /></p>
-
-> [!IMPORTANT]  
-> Don't forget to rename the directory (folder) and the file too.
-
-Now `colcon build` your ROS 2 package and you can start wokring.
+### 1. Fordítás (`colcon`)
