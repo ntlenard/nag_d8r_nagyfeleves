@@ -38,3 +38,7 @@ A csomag két fő ROS 2 csomópontot és egy indító (`launch`) fájlt tartalma
 ## Bemutató képek
 
 ![Működés közbeni státusz kimenet](img/status_output.png)
+
+## Bemutató képek
+
+![Működés közbeni státusz kimenet](img/status_output.png)
