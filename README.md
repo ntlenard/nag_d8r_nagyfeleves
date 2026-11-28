@@ -39,10 +39,6 @@ A csomag két fő ROS 2 csomópontot és egy indító (`launch`) fájlt tartalma
 
 ![Működés közbeni státusz kimenet](img/status_output.png)
 
-## Bemutató képek
-
-![Működés közbeni státusz kimenet](img/status_output.png)
-]633;E;printf '\\n## Forráskód (`blind_spot_node.py`)\\n\\n```python\\n';003287d3-7a36-4a6d-90a1-614c6d6d1ce1]633;C
 ## Forráskód (`blind_spot_node.py`)
 
 ```python
@@ -234,5 +230,4 @@ def main(args=None):
 
 if __name__ == '__main__':
     main()
-
 ```
