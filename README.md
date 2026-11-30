@@ -237,3 +237,5 @@ if __name__ == '__main__':
 
 
 ![Mozgó holttér-figyelő szimuláció](img/blind_spot_sim.gif)
+
+A dokumentáció és a python fájlok a Google Gemini AI-asszisztens segítségével készültek.
