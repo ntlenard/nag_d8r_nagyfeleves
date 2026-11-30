@@ -82,6 +82,14 @@ class BlindSpotMonitorNode(Node):
             return 'WARNING'
         return 'SAFE'
 
+
+    def _create_vehicle_markers(self, frame_id: str, stamp) -> list[Marker]:
+        parts = [(10, 0.0, 0.0, 0.45, 3.8, 1.75, 0.90, 0.25, 0.55, 0.95, 0.85), (11, -0.25, 0.0, 1.22, 1.9, 1.50, 0.65, 0.35, 0.70, 1.00, 0.85), (12, 1.95, 0.0, 0.55, 0.18, 1.35, 0.35, 1.00, 0.90, 0.20, 0.95)]
+        out = []
+        for mid, x, y, z, sx, sy, sz, r, g, b, a in parts:
+            m = Marker(); m.header.frame_id = frame_id; m.header.stamp = stamp; m.ns = "ego_vehicle"; m.id = mid; m.type = Marker.CUBE; m.action = Marker.ADD; m.pose.position.x = x; m.pose.position.y = y; m.pose.position.z = z; m.pose.orientation.w = 1.0; m.scale.x = sx; m.scale.y = sy; m.scale.z = sz; m.color.r = r; m.color.g = g; m.color.b = b; m.color.a = a; out.append(m)
+        return out
+
     def _create_side_marker(
         self,
         frame_id: str,
@@ -169,6 +177,7 @@ class BlindSpotMonitorNode(Node):
         marker_array.markers.append(
             self._create_side_marker(frame_id, msg.header.stamp, 1, -0.55, right_level, right_dist)
         )
+        marker_array.markers.extend(self._create_vehicle_markers(frame_id, msg.header.stamp))
         self.marker_pub.publish(marker_array)
 
 

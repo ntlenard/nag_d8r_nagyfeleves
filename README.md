@@ -231,3 +231,6 @@ def main(args=None):
 if __name__ == '__main__':
     main()
 ```
+
+
+![3D jármű és holttér-zónák RViz2-ben](img/rviz_3d_vehicle.png)
