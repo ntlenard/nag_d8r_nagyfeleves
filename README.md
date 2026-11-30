@@ -234,3 +234,6 @@ if __name__ == '__main__':
 
 
 ![3D jármű és holttér-zónák RViz2-ben](img/rviz_3d_vehicle.png)
+
+
+![Mozgó holttér-figyelő szimuláció](img/blind_spot_sim.gif)
